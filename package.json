@@ -1,6 +1,6 @@
 {
     "name": "@dintero/email-chk",
-    "version": "0.0.0-development",
+    "version": "1.2.2",
     "description": "",
     "exports": {
         ".": {
@@ -24,9 +24,7 @@
     ],
     "devDependencies": {
         "@biomejs/biome": "2.6.8",
-        "@semantic-release/git": "11.0.1",
         "@types/node": "26.6.6",
-        "semantic-release": "25.0.9",
         "tsx": "4.23.15",
         "typescript": "7.0.2"
     },
@@ -41,17 +39,17 @@
     "scripts": {
         "test": "node --import tsx --test",
         "clean": "rm -rf ./lib",
-        "check": "yarn run lint && yarn run test",
-        "build": "yarn run clean && yarn run build:esm && yarn run build:cjs",
+        "check": "pnpm run lint && pnpm run test",
+        "build": "pnpm run clean && pnpm run build:esm && pnpm run build:cjs",
         "build:esm": "tsc -p ./tsconfig.esm.json",
         "build:cjs": "tsc -p ./tsconfig.cjs.json",
         "lint": "biome check",
-        "release": "semantic-release",
-        "prepublishOnly": "yarn run build"
+        "prepublishOnly": "pnpm run build"
     },
     "publishConfig": {
         "access": "public",
         "registry": "https://registry.npmjs.org/"
     },
-    "dependencies": {}
+    "dependencies": {},
+    "packageManager": "pnpm@12.23.0+sha512.02da94ffaf133f46074322afe552f90d40b5f71ae259aefbccdacc5085b1d617e98d65e0131f5748b9b67445978ee5055d7d59a473f1eef0d504854fefcd5975"
 }
